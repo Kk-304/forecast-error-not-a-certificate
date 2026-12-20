@@ -36,7 +36,6 @@ On twelve Lorenz-63 echo state networks:
 ## What's in this repo
 
 ```
-paper.pdf                     camera-ready workshop paper
 poster.pdf                    TS-LIMITS poster
 quantization_vs_chaos.ipynb   all experiments, with outputs
 figures/                      figures from the notebook
@@ -49,23 +48,22 @@ requirements.txt
 pip install -r requirements.txt
 jupyter notebook quantization_vs_chaos.ipynb
 ```
-
-Or open it in Colab with the badge above. Run top to bottom. Everything runs on CPU in double precision; the full notebook takes roughly 2.5 hours for 12 reservoirs. The notebook keeps its outputs, so you can read every number without running it.
+Run top to bottom. Everything runs on CPU in double precision; the full notebook takes roughly 2.5 hours for 12 reservoirs. The notebook keeps its outputs, so you can read every number without running it.
 
 Where each result comes from:
 
-| Notebook section | Paper |
+| Notebook section | What it shows |
 |---|---|
-| §4b noise floor from disjoint segments | Table 5 |
-| §5 seed screening, §5b motivating figure | Table 9, Figure 1 |
-| §6 post-training quantization sweep, §9 cost proxy | Table 1, Table 2 |
-| §8 one-step readout QAT and full-precision control | Section 5.6, Table 10 |
-| §10B noise null for the actual comparison | Table 4, Section 5.3 |
-| §10A per-reservoir minimum word length | Table 6, Figure 3 |
-| §10C Lyapunov proxy over the full rollout | Table 7 |
-| §11 2×2 factorial (driving mode × metric) | Table 3, Section 5.4 |
-| §12 joint sliced-Wasserstein criterion | Table 8 |
-| §13 paper figures | Figures 2 and 3 |
+| §4b | Noise floor of the climate metric from disjoint true segments |
+| §5, §5b | Full-precision seed screening; the seed 1 vs seed 2 figure |
+| §6, §9 | Precision sweep: survival, climate distance, RMSE, Lyapunov proxy, cost per word length |
+| §8 | One-step readout QAT vs post-training quantization, plus full-precision control |
+| §10B | 200-draw noise null and the 22-bit budget across tolerances |
+| §10A | Minimum surviving word length for each reservoir (18 to 31 bits) |
+| §10C | Lyapunov proxy over the full 40,000-step rollout, per window |
+| §11 | 2×2 factorial: teacher-forced vs closed-loop, pointwise vs distributional |
+| §12 | Joint sliced-Wasserstein criterion and its agreement with the marginal one |
+| §13 | The sweep and per-reservoir figures |
 
 Quantization is simulated: values are snapped to the fixed-point grid, but products accumulate in double precision and the squared feature block is not re-quantized, so a physical implementation would fail no later than these estimates.
 
