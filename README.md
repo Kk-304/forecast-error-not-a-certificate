@@ -2,7 +2,7 @@
 
 **Kushagra Kishore** · NeurIPS 2026 Workshop TS-LIMITS · **Spotlight**
 
-[Paper (PDF)](paper.pdf) · [Poster (PDF)](poster.pdf) · [NeurIPS page](LINK) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kk-304/forecast-error-not-a-certificate/blob/main/quantization_vs_chaos.ipynb)
+[Poster (PDF)](poster.pdf) · [NeurIPS page](https://neurips.cc/virtual/2026/loc/paris/162145) 
 
 ![A screened-out reservoir looks fine on forecast error and Lyapunov exponent but its long-run marginal has collapsed](figures/fig1_motivating.png)
 
