@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+fig_*.pdf
+fig2_sweep.pdf
+fig3_perseed.pdf
